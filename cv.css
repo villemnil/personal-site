@@ -46,24 +46,6 @@ a { color: inherit; }
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.cv-bar a { text-decoration: none; }
-.cv-bar__back { color: var(--ink-2); padding: 4px 0; }
-.cv-bar__back:hover { color: var(--ink); }
-.cv-bar__download {
-  font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  padding: 7px 14px;
-  border-radius: 999px;
-  transition: background .2s, border-color .2s;
-}
-.cv-bar__download span { color: var(--ink-3); margin-left: 2px; }
-.cv-bar__download:hover { background: var(--lime); border-color: var(--ink); }
-.cv-bar__download:hover span { color: var(--ink); }
 
 /* ---------- the sheet: matches .sheet on the main page ---------- */
 .cv {
@@ -251,3 +233,30 @@ body { padding-bottom: 0; }
 @media print {
   #doodle, .foot { display: none !important; }
 }
+
+/* ---------- links: one style everywhere ----------
+   A lime highlighter underline that fills on hover. The arrow says what happens:
+   ↗ opens something, ↓ downloads, ← goes back. Buttons are only for actions
+   (the doodle eraser). */
+.link {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.5;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0 2px;
+  margin: 0 -2px;
+  background-image: linear-gradient(var(--lime), var(--lime));
+  background-repeat: no-repeat;
+  background-size: 100% 6px;
+  background-position: 0 88%;
+  transition: background-size .25s;
+}
+.link__arrow { display: inline-block; margin-left: 1px; }
+.link:hover, .link:focus-visible, a:hover .link { background-size: 100% 100%; }
+.link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+.link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }

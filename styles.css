@@ -110,18 +110,6 @@ h1 {
   margin-bottom: 14px;
 }
 
-.links { display: flex; flex-wrap: wrap; gap: 8px; }
-.links a {
-  font-size: 14px;
-  font-weight: 500;
-  padding: 7px 13px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  transition: background .2s, border-color .2s;
-}
-.links a span { color: var(--ink-3); margin-left: 2px; transition: color .2s; }
-.links a:hover { background: var(--lime); border-color: var(--ink); }
-.links a:hover span { color: var(--ink); }
 
 
 /* ---------- blocks ---------- */
@@ -184,7 +172,7 @@ h1 {
 /* ---------- experiments ---------- */
 .experiments {
   display: grid;
-  grid-template-columns: 156px 1fr auto;
+  grid-template-columns: 156px 1fr;
   gap: 24px;
   align-items: center;
   padding: 18px 22px 18px 18px;
@@ -196,16 +184,6 @@ h1 {
 }
 .experiments__title { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
 .experiments__note { color: var(--ink-2); font-size: 14.5px; }
-.arrow {
-  width: 40px; height: 40px;
-  display: grid; place-items: center;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 17px;
-  transition: background .2s, color .2s, transform .3s;
-}
-.experiments:hover .arrow { background: var(--lime); color: var(--ink); transform: rotate(-45deg); }
 
 /* ---------- TAIP note ---------- */
 .note {
@@ -219,19 +197,6 @@ h1 {
 }
 .tape--note { top: -12px; left: 28px; transform: rotate(-5deg); width: 70px; }
 .note__title { color: var(--ink); font-weight: 600; font-size: 17px; margin-bottom: 6px; letter-spacing: -0.01em; }
-.inline-link {
-  display: inline-block;
-  margin-top: 14px;
-  color: var(--ink);
-  font-weight: 500;
-  font-size: 14px;
-  background-image: linear-gradient(var(--lime), var(--lime));
-  background-size: 100% 6px;
-  background-position: 0 88%;
-  background-repeat: no-repeat;
-  transition: background-size .25s;
-}
-.inline-link:hover { background-size: 100% 100%; }
 
 /* ---------- footer ---------- */
 .foot {
@@ -257,7 +222,7 @@ h1 {
   .portrait { width: 120px; height: auto; min-height: 0; aspect-ratio: 1 / 1; }
   .job { gap: 12px; }
   .block__head { flex-direction: column; gap: 2px; }
-  .experiments { grid-template-columns: 1fr auto; padding: 16px; gap: 16px; }
+  .experiments { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
     .foot { flex-direction: column; gap: 6px; align-items: flex-start; }
 }
 
@@ -432,8 +397,7 @@ h1 {
 }
 .taip-shots__main { grid-row: 1 / 3; }
 .taip .tags--card { margin-top: 14px; }
-.taip-links { display: flex; gap: 18px; margin-top: 14px; }
-.taip-links .inline-link { margin-top: 0; }
+.taip .link-row { margin-top: 14px; }
 
 @media (max-width: 620px) {
   .taip-shots {
@@ -457,3 +421,32 @@ h1 {
 /* footer: just the doodle button, as wide as the content column */
 .foot { display: block; padding-left: 0; padding-right: 0; }
 .foot .clear { width: 100%; justify-content: center; }
+
+/* ---------- links: one style everywhere ----------
+   A lime highlighter underline that fills on hover. The arrow says what happens:
+   ↗ opens something, ↓ downloads, ← goes back. Buttons are only for actions
+   (the doodle eraser). */
+.link {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.5;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0 2px;
+  margin: 0 -2px;
+  background-image: linear-gradient(var(--lime), var(--lime));
+  background-repeat: no-repeat;
+  background-size: 100% 6px;
+  background-position: 0 88%;
+  transition: background-size .25s;
+}
+.link__arrow { display: inline-block; margin-left: 1px; }
+.link:hover, .link:focus-visible, a:hover .link { background-size: 100% 100%; }
+.link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+.link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.intro__text .link-row { margin-top: 2px; }
+.experiments .link-row { margin-top: 14px; }
