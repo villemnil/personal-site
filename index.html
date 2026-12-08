@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Villem Nilbe · Product designer</title>
+  <meta name="description" content="Villem Nilbe, product designer. Work, experiments and other things." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=33" />
+</head>
+<body>
+  <canvas id="doodle" aria-hidden="true"></canvas>
+
+  <main class="sheet">
+    <!-- Intro -->
+    <section class="intro">
+      <img class="portrait" src="assets/profile.jpg?v=2" alt="Halftone portrait of Villem Nilbe" />
+
+      <div class="intro__text">
+        <h1>Hi, I'm <span class="hl">Villem</span>.</h1>
+        <p class="lede">Product designer in mostly small teams that ship fast.</p>
+        <ul class="tags">
+          <li>B2B SaaS</li>
+          <li>Data-heavy tools</li>
+          <li>Early-stage teams</li>
+          <li>0→1 products</li>
+        </ul>
+        <nav class="links">
+          <a href="https://www.linkedin.com/in/villemnilbe/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+          <a href="cv.html?v=7">CV <span>↗</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="block">
+      <div class="block__head">
+        <h2 class="label">Fulltime positions</h2>
+      </div>
+
+      <ul class="jobs">
+        <li class="job">
+          <span class="job__years">2026 – Now</span>
+          <div class="job__body">
+            <img class="job__logo" src="assets/work/remato.svg?v=7" alt="" />
+            <div>
+              <p class="job__title">Senior product designer <span class="at">at</span> Remato</p>
+              <p class="job__note">Covering the full product design cycle from research to implementation, in a small team that experiments and runs on AI.</p>
+            </div>
+          </div>
+        </li>
+        <li class="job">
+          <span class="job__years">2025 – 2026</span>
+          <div class="job__body">
+            <img class="job__logo" src="assets/work/telia.svg" alt="" />
+            <div>
+              <p class="job__title">Senior product designer <span class="at">at</span> Telia</p>
+              <p class="job__note">Took Cyber Insurance from idea to launch with LHV, negotiating scope across two companies to ship months sooner.</p>
+            </div>
+          </div>
+        </li>
+        <li class="job">
+          <span class="job__years">2024 – 2025</span>
+          <div class="job__body">
+            <img class="job__logo" src="assets/work/arbonics.svg" alt="" />
+            <div>
+              <p class="job__title">Product designer <span class="at">at</span> Arbonics</p>
+              <p class="job__note">First designer. Built the design system in a month and shipped the sales tool that replaced manual land assessments.</p>
+            </div>
+          </div>
+        </li>
+        <li class="job">
+          <span class="job__years">2019 – 2024</span>
+          <div class="job__body">
+            <img class="job__logo" src="assets/work/eagronom.svg" alt="" />
+            <div>
+              <p class="job__title">Product designer <span class="at">at</span> eAgronom</p>
+              <p class="job__note">Started on marketing visuals and ended up owning the whole product for climate-focused agriculture, solo, before building out the design team.</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="clients">
+        <p class="label label--muted">Also worked with</p>
+        <ul class="logos">
+          <li><img src="assets/logos/soldera.svg" alt="Soldera" style="height:18px" /></li>
+          <li><img src="assets/logos/lifeyear.svg" alt="Lifeyear" style="height:22px" /></li>
+          <li><img src="assets/logos/connected-health.svg" alt="Connected Health" style="height:25px" /></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Design & experiments -->
+    <section class="block">
+      <div class="block__head">
+        <h2 class="label">Design &amp; experiments</h2>
+      </div>
+
+      <article class="note taip">
+        <span class="tape tape--note"></span>
+        <p class="note__title">TAIP: visual style &amp; website</p>
+        <p>
+          Put together the initial visual style for SA TAIP, a foundation working to make
+          psychedelic-assisted therapy available in Estonian healthcare, and for its first
+          international conference. Then designed the website: foundation, trainings and conference.
+        </p>
+        <img class="taip-board" src="assets/taip/brand-board.png?v=5" width="1200" height="300" alt="TAIP identity: foundation hero with the TAIP logo, an iridescent gradient shape and a hands illustration" loading="lazy" />
+        <ul class="tags tags--card">
+          <li>Visual identity</li>
+          <li>Web design</li>
+        </ul>
+        <div class="taip-links">
+          <a class="inline-link" href="https://www.sataip.ee/home" target="_blank" rel="noopener">Main site ↗</a>
+          <a class="inline-link" href="https://www.sataip.ee/conference" target="_blank" rel="noopener">Conference ↗</a>
+        </div>
+      </article>
+
+      <a class="experiments" href="https://villemnil.github.io/wiener-man/" target="_blank" rel="noopener">
+        <div class="game-thumb" aria-hidden="true">
+          <img class="wiener" src="assets/wiener-man.svg" alt="" />
+        </div>
+        <div class="experiments__text">
+          <p class="experiments__title">Experimental game design</p>
+          <p class="experiments__note">Wiener Man, a browser game based on a wobbly tilting toy from my grandmother's place. Tilt the plate until he stands. Pure fun.</p>
+          <ul class="tags tags--card">
+            <li>Game design</li>
+            <li>AI game physics experiment</li>
+          </ul>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <button class="clear" id="clear-doodle" type="button" disabled aria-live="polite">
+      <span class="clear__hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 6.8a2.8 2.8 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.9L2 22l4.9-1.3a2 2 0 0 0 .9-.5Z"/><path d="m15 5 4 4"/></svg><span class="clear__label">Psst, you can doodle on the dots</span></span>
+      <span class="clear__go">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg><span class="clear__label">Erase my doodles</span>
+      </span>
+    </button>
+  </footer>
+
+  <script type="module" src="doodle.js?v=8"></script>
+</body>
+</html>

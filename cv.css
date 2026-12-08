@@ -1,0 +1,253 @@
+/* CV page: same tokens, width and rhythm as the main site. One clean column
+   so it reads well for people and for ATS / AI parsers, and prints to A4. */
+:root {
+  --ink: #2f2d2d;
+  --ink-2: #6b6868;
+  --ink-3: #a3a09d;
+  --paper: #ffffff;
+  --mat: #f4f3ef;
+  --dot: rgba(47, 45, 45, 0.22);
+  --line: #ebe9e4;
+  --lime: #e4ff1a;
+  --shadow: 0 1px 1px rgba(47, 45, 45, 0.04), 0 8px 24px -8px rgba(47, 45, 45, 0.12);
+  --radius: 14px;
+  --sans: "Onest", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background-color: var(--mat);
+  background-image: radial-gradient(circle, var(--dot) 1.1px, transparent 1.5px);
+  background-size: 22px 22px;
+  background-position: 11px 11px;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  padding: 0 16px 64px;
+}
+
+a { color: inherit; }
+::selection { background: var(--lime); }
+
+/* ---------- top bar (screen only), same width as the sheet ---------- */
+.cv-bar {
+  max-width: 680px;
+  margin: 0 auto;
+  height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cv-bar a { text-decoration: none; }
+.cv-bar__back { color: var(--ink-2); padding: 4px 0; }
+.cv-bar__back:hover { color: var(--ink); }
+.cv-bar__download {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 7px 14px;
+  border-radius: 999px;
+  transition: background .2s, border-color .2s;
+}
+.cv-bar__download span { color: var(--ink-3); margin-left: 2px; }
+.cv-bar__download:hover { background: var(--lime); border-color: var(--ink); }
+.cv-bar__download:hover span { color: var(--ink); }
+
+/* ---------- the sheet: matches .sheet on the main page ---------- */
+.cv {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 40px 12px;
+}
+
+/* ---------- header ---------- */
+.cv-head { padding-bottom: 28px; }
+h1 {
+  font-size: clamp(32px, 6vw, 40px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+.cv-role {
+  font-size: 16.5px;
+  color: var(--ink-2);
+  margin-top: 6px;
+}
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.cv-contact a { text-decoration: none; }
+.cv-contact a:hover { color: var(--ink); text-decoration: underline; }
+
+/* ---------- sections: same rhythm as .block ---------- */
+.cv-section {
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+h2 {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 1px 3px;
+  margin: 0 0 18px -3px;
+  background-image: linear-gradient(var(--lime), var(--lime));
+  background-repeat: no-repeat;
+  background-size: 100% 55%;
+  background-position: 0 85%;
+}
+.cv-summary { color: var(--ink-2); }
+
+/* ---------- jobs: title left, dates right, like the work list ---------- */
+.job + .job { margin-top: 22px; }
+.job__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 16px;
+  flex-wrap: wrap;
+}
+h3 { font-size: 15.5px; font-weight: 500; line-height: 1.4; }
+h3 .at { color: var(--ink-3); font-weight: 400; }
+.job__meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.job__context { color: var(--ink-3); font-size: 13.5px; margin-top: 1px; }
+.job ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+.job li { position: relative; padding-left: 16px; }
+.job li + li { margin-top: 4px; }
+.job li::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 0.72em;
+  width: 6px; height: 1.5px;
+  background: var(--ink-3);
+}
+
+/* ---------- skills ---------- */
+.skills { display: grid; gap: 10px; }
+.skills div { display: grid; grid-template-columns: 148px 1fr; gap: 16px; }
+.skills dt { font-weight: 500; font-size: 14.5px; }
+.skills dd { color: var(--ink-2); font-size: 14.5px; }
+
+@media (max-width: 620px) {
+  .cv-bar { height: 56px; }
+  .cv { padding: 28px 20px 4px; }
+  .job__meta { white-space: normal; }
+  .skills div { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* ---------- print / PDF (A4) ---------- */
+@page { size: A4; margin: 13mm 16mm; }
+@media print {
+  body { background: none; padding: 0; font-size: 9.6pt; line-height: 1.42; }
+  .cv-bar { display: none; }
+  .cv { max-width: none; box-shadow: none; border-radius: 0; padding: 0; }
+  .cv-head { padding-bottom: 14px; }
+  h1 { font-size: 25pt; }
+  .cv-role { font-size: 11.5pt; margin-top: 3px; }
+  .cv-contact { margin-top: 8px; font-size: 8.4pt; }
+  .cv-section { padding: 12px 0 10px; }
+  h2 { margin-bottom: 9px; font-size: 8.4pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h3 { font-size: 10.2pt; }
+  .job__meta { font-size: 8.4pt; }
+  .job__context { font-size: 9pt; }
+  .job ul { font-size: 9.6pt; margin-top: 4px; }
+  .job li + li { margin-top: 1px; }
+  .job + .job { margin-top: 11px; }
+  .skills { gap: 4px; }
+  .skills div { grid-template-columns: 120px 1fr; }
+  .skills dt, .skills dd { font-size: 9.6pt; }
+  .job { break-inside: avoid; }
+  h2 { break-after: avoid; }
+}
+
+
+/* ---------- doodling (same as the main page) ---------- */
+body { padding-bottom: 0; }
+.cv-bar, .cv, .foot { position: relative; z-index: 1; }
+#doodle {
+  position: absolute;
+  top: 0; left: 0;
+  z-index: 0;
+  display: block;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6a2 2 0 0 1-.9.5l-2.9.9a.5.5 0 0 1-.6-.6l.9-2.9a2 2 0 0 1 .5-.9z' stroke='white' stroke-width='3.6'/%3E%3Cpath d='M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6a2 2 0 0 1-.9.5l-2.9.9a.5.5 0 0 1-.6-.6l.9-2.9a2 2 0 0 1 .5-.9z' stroke='%232f2d2d' stroke-width='1.5'/%3E%3C/svg%3E") 3 21, crosshair;
+}
+.foot {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+  pointer-events: none;
+}
+.foot > * { pointer-events: auto; }
+/* doodle button: a quiet hint until you draw, then a playful eraser */
+.clear {
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+  background: none;
+  border: 1px dashed var(--ink-3);
+  border-radius: 999px;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  cursor: default;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.clear__hint, .clear__go { display: inline-flex; align-items: center; gap: 7px; height: 15px; }
+/* trim the label to its cap height so it centres optically against the icon */
+.clear__label { display: block; line-height: 1; text-box: trim-both cap alphabetic; }
+.clear__go { display: none; }
+.clear__hint svg, .clear__go svg {
+  width: 15px; height: 15px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.clear.has-ink {
+  color: var(--ink);
+  background: var(--lime);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+.clear.has-ink .clear__hint { display: none; }
+.clear.has-ink .clear__go { display: inline-flex; }
+.clear.has-ink:hover { background: var(--paper); }
+.foot .clear { width: 100%; justify-content: center; }
+
+@media print {
+  #doodle, .foot { display: none !important; }
+}

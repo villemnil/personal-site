@@ -1,0 +1,459 @@
+:root {
+  --ink: #2f2d2d;
+  --ink-2: #6b6868;
+  --ink-3: #a3a09d;
+  --paper: #ffffff;
+  --mat: #f4f3ef;
+  --dot: rgba(47, 45, 45, 0.22);
+  --line: #ebe9e4;
+  --lime: #e4ff1a;
+  --lime-tape: rgba(228, 255, 26, 0.78);
+  --shadow: 0 1px 1px rgba(47, 45, 45, 0.04), 0 8px 24px -8px rgba(47, 45, 45, 0.12);
+  --radius: 14px;
+  --sans: "Onest", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background-color: var(--mat);
+  /* dotted notebook */
+  background-image: radial-gradient(circle, var(--dot) 1.1px, transparent 1.5px);
+  background-size: 22px 22px;
+  background-position: 11px 11px;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  padding: 0 16px;
+}
+
+a { color: inherit; text-decoration: none; }
+
+::selection { background: var(--lime); color: var(--ink); }
+
+/* ---------- labels ---------- */
+.label {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.label--muted { color: var(--ink-3); font-weight: 400; }
+
+/* ---------- the sheet ---------- */
+.sheet {
+  max-width: 680px;
+  margin: 64px auto 0;
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 40px 28px;
+  position: relative;
+}
+
+/* ---------- intro ---------- */
+.intro {
+  --photo: 220px;
+  display: grid;
+  grid-template-columns: var(--photo) 1fr;
+  gap: 32px;
+  align-items: start;
+  position: relative;
+  padding-bottom: 36px;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: var(--photo);
+  align-self: stretch;   /* grows with the text column */
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.tape {
+  position: absolute;
+  width: 84px; height: 24px;
+  background: var(--lime-tape);
+  /* slightly ragged ends */
+  clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 94%, 0 45%);
+  mix-blend-mode: multiply;
+}
+
+.intro__text {
+  min-height: var(--photo);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+h1 {
+  font-size: clamp(34px, 6vw, 44px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  margin: -4px 0 10px;
+}
+.lede {
+  color: var(--ink-2);
+  font-size: 16.5px;
+  max-width: 40ch;
+  margin-bottom: 14px;
+}
+
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.links a {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  transition: background .2s, border-color .2s;
+}
+.links a span { color: var(--ink-3); margin-left: 2px; transition: color .2s; }
+.links a:hover { background: var(--lime); border-color: var(--ink); }
+.links a:hover span { color: var(--ink); }
+
+
+/* ---------- blocks ---------- */
+.block {
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+}
+.block__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* ---------- jobs ---------- */
+.jobs { list-style: none; padding: 0; }
+.job {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  padding: 14px 0;
+}
+.job__years {
+  order: 2;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  padding-top: 3px;
+  white-space: nowrap;
+}
+.job__title { font-weight: 500; font-size: 16px; }
+.job__title .at { color: var(--ink-3); font-weight: 400; }
+.job__note { color: var(--ink-2); font-size: 14.5px; }
+
+/* ---------- worked with ---------- */
+.clients {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.logos {
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 40px;
+}
+.logos img {
+  display: block;
+  width: auto;
+  opacity: 0.55;
+  transition: opacity .2s;
+}
+.logos li:hover img { opacity: 1; }
+
+/* ---------- experiments ---------- */
+.experiments {
+  display: grid;
+  grid-template-columns: 156px 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: 18px 22px 18px 18px;
+  /* same surface as the TAIP note */
+  background: #fbfbf8;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  transition: transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.experiments__title { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+.experiments__note { color: var(--ink-2); font-size: 14.5px; }
+.arrow {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 17px;
+  transition: background .2s, color .2s, transform .3s;
+}
+.experiments:hover .arrow { background: var(--lime); color: var(--ink); transform: rotate(-45deg); }
+
+/* ---------- TAIP note ---------- */
+.note {
+  position: relative;
+  background: #fbfbf8;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 26px 24px 22px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.tape--note { top: -12px; left: 28px; transform: rotate(-5deg); width: 70px; }
+.note__title { color: var(--ink); font-weight: 600; font-size: 17px; margin-bottom: 6px; letter-spacing: -0.01em; }
+.inline-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 14px;
+  background-image: linear-gradient(var(--lime), var(--lime));
+  background-size: 100% 6px;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  transition: background-size .25s;
+}
+.inline-link:hover { background-size: 100% 100%; }
+
+/* ---------- footer ---------- */
+.foot {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 4px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.heart { color: var(--ink); font-family: var(--sans); }
+
+/* ---------- small screens ---------- */
+@media (max-width: 620px) {
+  .sheet { margin-top: 24px; }
+  .logos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; }
+  .sheet { padding: 28px 20px 20px; }
+  .intro { grid-template-columns: 1fr; gap: 22px; padding-bottom: 28px; }
+  .intro__text { min-height: 0; }
+  .portrait { width: 120px; height: auto; min-height: 0; aspect-ratio: 1 / 1; }
+  .job { gap: 12px; }
+  .block__head { flex-direction: column; gap: 2px; }
+  .experiments { grid-template-columns: 1fr auto; padding: 16px; gap: 16px; }
+    .foot { flex-direction: column; gap: 6px; align-items: flex-start; }
+}
+
+/* ---------- doodle layer ---------- */
+.sheet, .foot { position: relative; z-index: 1; }
+
+#doodle {
+  position: absolute;
+  top: 0; left: 0;
+  z-index: 0;
+  display: block;
+  /* thin pen outline, hotspot at the tip (bottom-left) */
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6a2 2 0 0 1-.9.5l-2.9.9a.5.5 0 0 1-.6-.6l.9-2.9a2 2 0 0 1 .5-.9z' stroke='white' stroke-width='3.6'/%3E%3Cpath d='M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6a2 2 0 0 1-.9.5l-2.9.9a.5.5 0 0 1-.6-.6l.9-2.9a2 2 0 0 1 .5-.9z' stroke='%232f2d2d' stroke-width='1.5'/%3E%3C/svg%3E") 3 21, crosshair;
+}
+
+/* let clicks on the empty parts of the footer fall through to the canvas */
+.foot { pointer-events: none; }
+.foot > * { pointer-events: auto; }
+
+/* doodle button: a quiet hint until you draw, then a playful eraser */
+.clear {
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+  background: none;
+  border: 1px dashed var(--ink-3);
+  border-radius: 999px;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  cursor: default;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.clear__hint, .clear__go { display: inline-flex; align-items: center; gap: 7px; height: 15px; }
+/* trim the label to its cap height so it centres optically against the icon */
+.clear__label { display: block; line-height: 1; text-box: trim-both cap alphabetic; }
+.clear__go { display: none; }
+.clear__hint svg, .clear__go svg {
+  width: 15px; height: 15px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.clear.has-ink {
+  color: var(--ink);
+  background: var(--lime);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+.clear.has-ink .clear__hint { display: none; }
+.clear.has-ink .clear__go { display: inline-flex; }
+.clear.has-ink:hover { background: var(--paper); }
+
+
+/* ---------- tags ---------- */
+.tags {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.tags li {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  background: var(--mat);
+  border-radius: 6px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+/* ---------- job logos ---------- */
+.job__body {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.job__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--mat);
+  display: block;
+}
+
+@media (max-width: 620px) {
+  .job__body { grid-template-columns: 36px 1fr; gap: 12px; }
+  .job__logo { width: 36px; height: 36px; border-radius: 8px; }
+  .job { grid-template-columns: 1fr; gap: 4px; }
+  .job__years { text-align: left; padding: 0 0 0 48px; }
+}
+
+/* ---------- lime accents ---------- */
+.hl {
+  background-image: linear-gradient(var(--lime), var(--lime));
+  background-repeat: no-repeat;
+  background-size: 100% 0.36em;
+  background-position: 0 86%;
+  padding: 0 0.04em;
+  margin: 0 -0.04em;
+}
+/* section headings get the same highlighter stroke as the name */
+.block__head h2.label {
+  background-image: linear-gradient(var(--lime), var(--lime));
+  background-repeat: no-repeat;
+  background-size: 100% 55%;
+  background-position: 0 85%;
+  display: inline-block;
+  line-height: 1;
+  padding: 1px 3px;
+  margin-left: -3px;
+}
+
+/* ---------- experiments list ---------- */
+.experiments + .experiments { margin-top: 12px; }
+
+/* Wiener Man thumbnail: he peeks up from the bottom edge of the card,
+   and on hover pops up a bit further with a little wobble. */
+.game-thumb {
+  position: relative;
+  align-self: stretch;
+  min-height: 96px;
+  margin-bottom: -18px;      /* reach the card's bottom edge */
+  overflow: hidden;
+}
+.game-thumb .wiener {
+  position: absolute;
+  left: 50%;
+  bottom: -86px;             /* only the top, with the face, shows */
+  width: 58px;
+  margin-left: -29px;
+  transform: rotate(-7deg);
+  transform-origin: 50% 100%;
+  transition: transform .5s cubic-bezier(.3,1.7,.5,1);
+}
+.experiments:hover .wiener { transform: translateY(-16px) rotate(3deg); }
+
+@media (max-width: 620px) {
+  .game-thumb { grid-column: 1 / -1; order: 3; height: 92px; min-height: 0; margin-bottom: -16px; }
+}
+
+/* tags inside a card sit on the card's grey, so give them a white chip */
+.tags--card { margin: 10px 0 0; }
+.tags--card li { background: var(--paper); }
+
+/* TAIP note and the game card now share one section */
+.note + .experiments { margin-top: 12px; }
+.block__head + .note { margin-top: 26px; }
+
+/* ---------- TAIP card ---------- */
+.taip-shots {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+  margin-top: 18px;
+  aspect-ratio: 2.4 / 1;   /* fits three 16:10 screenshots without cropping */
+}
+.taip-shots img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  display: block;
+  min-height: 0;
+}
+.taip-shots__main { grid-row: 1 / 3; }
+.taip .tags--card { margin-top: 14px; }
+.taip-links { display: flex; gap: 18px; margin-top: 14px; }
+.taip-links .inline-link { margin-top: 0; }
+
+@media (max-width: 620px) {
+  .taip-shots {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    aspect-ratio: auto;
+  }
+  .taip-shots__main { grid-column: 1 / 3; grid-row: auto; aspect-ratio: 16 / 10; }
+  .taip-shots img:not(.taip-shots__main) { aspect-ratio: 16 / 10; }
+}
+
+
+/* TAIP brand board exported from Figma */
+.taip-board {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 18px;
+}
+
+/* footer: just the doodle button, as wide as the content column */
+.foot { display: block; padding-left: 0; padding-right: 0; }
+.foot .clear { width: 100%; justify-content: center; }
