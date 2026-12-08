@@ -223,7 +223,6 @@ h1 {
   .job { gap: 12px; }
   .block__head { flex-direction: column; gap: 2px; }
   .experiments { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
-    .foot { flex-direction: column; gap: 6px; align-items: flex-start; }
 }
 
 /* ---------- doodle layer ---------- */
@@ -419,8 +418,7 @@ h1 {
 }
 
 /* footer: just the doodle button, as wide as the content column */
-.foot { display: block; padding-left: 0; padding-right: 0; }
-.foot .clear { width: 100%; justify-content: center; }
+.foot { display: flex; justify-content: flex-end; padding-left: 0; padding-right: 0; }
 
 /* ---------- links: one style everywhere ----------
    Lime highlighter bands belong to headings and the name, so links use a thin

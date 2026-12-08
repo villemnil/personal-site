@@ -228,7 +228,7 @@ body { padding-bottom: 0; }
 .clear.has-ink .clear__hint { display: none; }
 .clear.has-ink .clear__go { display: inline-flex; }
 .clear.has-ink:hover { background: var(--mat); }
-.foot .clear { width: 100%; justify-content: center; }
+.foot { display: flex; justify-content: flex-end; }
 
 @media print {
   #doodle, .foot { display: none !important; }
