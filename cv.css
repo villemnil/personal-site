@@ -221,13 +221,13 @@ body { padding-bottom: 0; }
 }
 .clear.has-ink {
   color: var(--ink);
-  background: var(--lime);
+  background: var(--paper);
   border: 1px solid var(--ink);
   cursor: pointer;
 }
 .clear.has-ink .clear__hint { display: none; }
 .clear.has-ink .clear__go { display: inline-flex; }
-.clear.has-ink:hover { background: var(--paper); }
+.clear.has-ink:hover { background: var(--mat); }
 .foot .clear { width: 100%; justify-content: center; }
 
 @media print {
@@ -235,9 +235,10 @@ body { padding-bottom: 0; }
 }
 
 /* ---------- links: one style everywhere ----------
-   A lime highlighter underline that fills on hover. The arrow says what happens:
-   ↗ opens something, ↓ downloads, ← goes back. Buttons are only for actions
-   (the doodle eraser). */
+   Lime highlighter bands belong to headings and the name, so links use a thin
+   underline instead; on hover the lime fills in behind the word. The arrow says
+   what happens: ↗ opens something, ↓ downloads, ← goes back. Buttons are only
+   for actions (the doodle eraser). */
 .link {
   display: inline-block;
   font-family: var(--sans);
@@ -247,16 +248,20 @@ body { padding-bottom: 0; }
   text-transform: none;
   line-height: 1.5;
   color: var(--ink);
-  text-decoration: none;
-  padding: 0 2px;
-  margin: 0 -2px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--ink-3);
+  padding: 0 3px;
+  margin: 0 -3px;
+  border-radius: 3px;
   background-image: linear-gradient(var(--lime), var(--lime));
   background-repeat: no-repeat;
-  background-size: 100% 6px;
-  background-position: 0 88%;
-  transition: background-size .25s;
+  background-size: 100% 0;
+  background-position: 0 100%;
+  transition: background-size .2s, text-decoration-color .2s;
 }
 .link__arrow { display: inline-block; margin-left: 1px; }
-.link:hover, .link:focus-visible, a:hover .link { background-size: 100% 100%; }
-.link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+.link:hover, .link:focus-visible, a:hover .link { background-size: 100% 100%; text-decoration-color: var(--ink); }
+.link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
