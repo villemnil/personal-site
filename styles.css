@@ -453,3 +453,9 @@ h1 {
 .link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
 .intro__text .link-row { margin-top: 2px; }
 .experiments .link-row { margin-top: 14px; }
+
+/* touch-only screens scroll instead of drawing, so the doodle button has nothing to offer */
+@media (hover: none) and (pointer: coarse) {
+  .foot .clear { display: none; }
+  .foot { padding-top: 0; padding-bottom: 24px; }
+}

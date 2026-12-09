@@ -265,3 +265,9 @@ body { padding-bottom: 0; }
 .link:hover, .link:focus-visible, a:hover .link { background-size: 100% 100%; text-decoration-color: var(--ink); }
 .link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+
+/* touch-only screens scroll instead of drawing, so the doodle button has nothing to offer */
+@media (hover: none) and (pointer: coarse) {
+  .foot .clear { display: none; }
+  .foot { padding-top: 0; padding-bottom: 24px; }
+}
